@@ -1,0 +1,169 @@
+Goal:
+Create a modern, full-stack SaaS web platform called Easemyflow, where I can showcase, manage, and monetize multiple internal business apps.
+Users can explore apps, get free trial credits, and use those apps via a credit-based system. Admins can manage apps, users, credits, deals, and payments via Stripe and Razorpay.
+________________________________________
+⚙️ Tech Stack
+•	Frontend: React + Next.js (latest version)
+•	Backend: Next.js API Routes + Node.js
+•	Database & Auth: Supabase (PostgreSQL + Auth + Storage)
+•	Payments: Stripe + Razorpay integration
+•	Styling: Tailwind CSS (preferred)
+•	Deployment: Vercel (frontend + backend)
+•	State Management: React Query or Context API
+________________________________________
+🎨 Design Direction
+•	Professional SaaS look with gradient accents (Linear / Framer / Vercel style)
+•	Clean typography (Inter or Poppins)
+•	Subtle animations and transitions
+•	Fully responsive (mobile-first design)
+________________________________________
+🧩 Core Features
+🏠 Landing Page
+•	Hero banner with marketing tagline & CTA (“Explore Apps”, “Sign Up Free”)
+•	Featured Apps carousel
+•	Latest Deals section
+•	Use Cases section
+•	Testimonials
+•	Footer with links (Privacy Policy, Contact, etc.)
+📱 App Gallery (/apps)
+•	Grid of apps with name, description, category, and image
+•	Sorted by priority (defined by admin)
+•	Clicking a card opens App Details
+🔍 App Details (/apps/[id])
+•	App name, image, description, use cases, and “How it Works”
+•	Dynamic input form (defined by admin)
+•	On “Deploy / Try App”:
+o	Check user’s available credits
+o	Deduct the app’s base credit cost
+o	Trigger a simulated deploy action
+o	Display confirmation and remaining credits
+👤 User Dashboard (/dashboard)
+•	Profile info (name, email, join date)
+•	Credits balance
+•	Credit transaction history
+•	Active apps list
+•	“Buy Credits” button (Stripe + Razorpay checkout)
+•	Notifications (low credits, new apps, deals)
+🧑‍💼 Admin Dashboard (/admin)
+•	Authentication (super admin only)
+•	Manage Apps (add, edit, delete, set priorities)
+•	Manage Users (pause, delete, adjust credits)
+•	Manage Deals / Announcements
+•	View Transactions (usage + payments)
+•	Analytics (usage trends, revenue charts)
+🔐 Auth Pages
+•	Login / Sign Up using Supabase Auth
+•	Default credit allocation after signup
+•	Forgot password page
+________________________________________
+🧮 Supabase Database Schema
+Table: users
+Field	Type	Notes
+id	uuid	PK
+name	text	
+email	text	unique
+role	enum('user','admin')	default 'user'
+credits	int	default 100
+created_at	timestamp	
+Table: apps
+Field	Type	Notes
+id	uuid	PK
+name	text	
+description	text	
+image_url	text	
+category	text	
+use_cases	json	
+how_it_works	text	
+base_credit_cost	int	
+priority	int	
+is_featured	boolean	
+created_at	timestamp	
+Table: transactions
+Field	Type	Notes
+id	uuid	PK
+user_id	uuid (FK users)	
+app_id	uuid (FK apps)	nullable
+credits_used	int	
+transaction_type	enum('usage','purchase','bonus')	
+amount	decimal	
+payment_gateway	enum('stripe','razorpay')	
+created_at	timestamp	
+Table: deals
+Field	Type	Notes
+id	uuid	PK
+title	text	
+content	text	
+image_url	text	
+is_active	boolean	
+created_at	timestamp	
+________________________________________
+💳 Payment Flow
+•	Integrate both Stripe and Razorpay
+•	Users can:
+o	Buy credits (bundles: 100 / 500 / 1000)
+o	View invoices / history
+•	After successful payment:
+o	Update user credits in Supabase
+o	Log transaction in transactions
+•	Admin dashboard shows total revenue, per-user spend, and analytics
+________________________________________
+🔁 Credit System Logic
+•	New users get default X credits
+•	On app use → deduct credits
+•	Credits never expire (for now)
+•	If credits are insufficient → show “Buy Credits” modal
+•	Admin can add/remove credits manually
+________________________________________
+☁️ Deployment & Configuration
+•	Deploy on Vercel
+•	Use Supabase for DB, Auth, Storage
+•	Add the following environment variables:
+•	NEXT_PUBLIC_SUPABASE_URL=
+•	NEXT_PUBLIC_SUPABASE_ANON_KEY=
+•	SUPABASE_SERVICE_ROLE_KEY=
+•	STRIPE_SECRET_KEY=
+•	RAZORPAY_KEY_ID=
+•	RAZORPAY_SECRET=
+•	Enable RLS (Row Level Security) in Supabase
+•	Set admin email via environment variable (to grant admin dashboard access)
+________________________________________
+📊 Analytics (Optional)
+•	Use Chart.js or Recharts to display:
+o	Credit usage trends
+o	Top used apps
+o	Revenue graph over time
+________________________________________
+🧠 Development Flow (for Lovable)
+1.	Setup project: Next.js + Tailwind + Supabase connection
+2.	Implement Auth: login, signup, default credits
+3.	Create landing & gallery pages
+4.	Build app details page with credit check logic
+5.	Build dashboards (user & admin)
+6.	Integrate payments (Stripe & Razorpay)
+7.	Connect Supabase transactions
+8.	Add responsiveness & UI polish
+9.	Deploy to Vercel
+________________________________________
+✅ Deliverables
+•	Fully functional full-stack web app
+•	Auth, DB, and payment integrated
+•	Admin and user dashboards
+•	Deployed version on Vercel
+•	Clean, responsive UI
+•	Setup guide (README with Supabase + API setup steps)
+________________________________________
+💡 Tone & Quality for Lovable
+•	Write modular, well-commented, maintainable code
+•	Prioritize UX — smooth transitions, polished forms, and consistent spacing
+•	Use clear variable and component names
+•	Provide a short README.md explaining setup, .env configuration, and deployment
+________________________________________
+🧭 App Name & Branding
+App Name: Easemyflow
+Tagline: “A Smart Home for Business Apps”
+Brand Colors: Indigo, Violet, Teal gradient tones
+Logo: Placeholder “💎 BizTreasure” text logo
+________________________________________
+Prompt Goal Summary for Lovable:
+Build Easemyflow, a credit-based SaaS hub where users can explore, trial, and use multiple internal apps. Include user/admin roles, Supabase backend, Stripe & Razorpay payments, a clean gradient UI, and deploy on Vercel. Make it production-ready, modular, and scalable.
+
